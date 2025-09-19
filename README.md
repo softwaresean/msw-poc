@@ -42,6 +42,27 @@ MSW intercepts network requests at the browser level and provides:
 3. **Open your browser:**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
+## 📦 Repository Setup
+
+This repository is ready to push to GitHub:
+
+1. **Create repository on GitHub:**
+   - Go to GitHub and create a new repository named `msw-poc`
+   - Don't initialize with README (we already have one)
+
+2. **Push to GitHub:**
+   ```bash
+   git push -u origin main
+   ```
+
+3. **Clone for team members:**
+   ```bash
+   git clone https://github.com/softwaresean/msw-poc.git
+   cd msw-poc
+   npm install
+   npm run dev
+   ```
+
 ## 📁 Project Structure
 
 ```
