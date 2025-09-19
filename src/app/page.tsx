@@ -1,103 +1,153 @@
-import Image from "next/image";
+import { OldWayExample } from '../components/OldWayExample'
+import { MSWExample } from '../components/MSWExample'
+import { ProjectsExample } from '../components/ProjectsExample'
+import { AEMContentExample } from '../components/AEMContentExample'
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Mock Service Worker (MSW) Demo
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            See how MSW eliminates conditional logic and provides a better developer experience
+            for mocking GraphQL APIs and AEM content.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Comparison Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+            Before vs After: Mocking Approaches
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-8">
+            <OldWayExample />
+            <MSWExample />
+          </div>
+        </div>
+
+        {/* Additional Examples */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-12">
+          <div className="p-6 bg-white rounded-lg shadow-sm border">
+            <ProjectsExample />
+          </div>
+          <div>
+            <AEMContentExample />
+          </div>
+        </div>
+
+        {/* Benefits Section */}
+        <div className="bg-white rounded-lg shadow-sm border p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            Why MSW is Better for Your Team
+          </h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="p-4 bg-blue-50 rounded-lg">
+              <h3 className="font-semibold text-blue-900 mb-2">🚀 Faster Development</h3>
+              <p className="text-blue-700 text-sm">
+                No more copying responses from Postman. Define mocks once and use everywhere.
+              </p>
+            </div>
+
+            <div className="p-4 bg-green-50 rounded-lg">
+              <h3 className="font-semibold text-green-900 mb-2">🧪 Better Testing</h3>
+              <p className="text-green-700 text-sm">
+                Same mocks work in development, testing, and Storybook. Consistent across environments.
+              </p>
+            </div>
+
+            <div className="p-4 bg-purple-50 rounded-lg">
+              <h3 className="font-semibold text-purple-900 mb-2">🔧 Easy Maintenance</h3>
+              <p className="text-purple-700 text-sm">
+                Centralized mock management. Update once, works everywhere. Version control friendly.
+              </p>
+            </div>
+
+            <div className="p-4 bg-yellow-50 rounded-lg">
+              <h3 className="font-semibold text-yellow-900 mb-2">🎯 Realistic Testing</h3>
+              <p className="text-yellow-700 text-sm">
+                Network-level mocking means your code behaves exactly like production.
+              </p>
+            </div>
+
+            <div className="p-4 bg-red-50 rounded-lg">
+              <h3 className="font-semibold text-red-900 mb-2">🔄 Team Collaboration</h3>
+              <p className="text-red-700 text-sm">
+                Share mocks easily. New team members get consistent data immediately.
+              </p>
+            </div>
+
+            <div className="p-4 bg-indigo-50 rounded-lg">
+              <h3 className="font-semibold text-indigo-900 mb-2">📱 Works Everywhere</h3>
+              <p className="text-indigo-700 text-sm">
+                Browser, Node.js, React Native. Any HTTP client works with MSW.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Implementation Guide */}
+        <div className="mt-12 bg-gray-900 text-white rounded-lg p-8">
+          <h2 className="text-2xl font-bold mb-6">Quick Implementation Guide</h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-lg font-semibold mb-3 text-blue-300">1. Install MSW</h3>
+              <pre className="bg-gray-800 p-3 rounded text-sm overflow-x-auto">
+                <code>npm install msw --save-dev</code>
+              </pre>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-3 text-blue-300">2. Define Handlers</h3>
+              <pre className="bg-gray-800 p-3 rounded text-sm overflow-x-auto">
+                <code>{`// src/mocks/handlers.ts
+import { graphql, HttpResponse } from 'msw'
+
+export const handlers = [
+  graphql.query('GetUsers', () => {
+    return HttpResponse.json({
+      data: { users: [...] }
+    })
+  })
+]`}</code>
+              </pre>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-3 text-blue-300">3. Setup Browser Worker</h3>
+              <pre className="bg-gray-800 p-3 rounded text-sm overflow-x-auto">
+                <code>{`// src/mocks/browser.ts
+import { setupWorker } from 'msw/browser'
+import { handlers } from './handlers'
+
+export const worker = setupWorker(...handlers)`}</code>
+              </pre>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-3 text-blue-300">4. Initialize in App</h3>
+              <pre className="bg-gray-800 p-3 rounded text-sm overflow-x-auto">
+                <code>{`// Start MSW in development
+if (process.env.NODE_ENV === 'development') {
+  worker.start()
+}`}</code>
+              </pre>
+            </div>
+          </div>
+
+          <div className="mt-6 p-4 bg-blue-900 rounded">
+            <p className="text-blue-100">
+              <strong>Pro tip:</strong> Check out the <code className="bg-blue-800 px-2 py-1 rounded">src/mocks/</code> folder
+              in this demo to see the complete implementation!
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
-  );
+  )
 }

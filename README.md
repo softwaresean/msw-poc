@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MSW GraphQL Demo - Proof of Concept
 
-## Getting Started
+This project demonstrates how Mock Service Worker (MSW) can replace conditional mocking logic in your React/Next.js applications, specifically focusing on GraphQL API mocking.
 
-First, run the development server:
+## 🎯 Problem Statement
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Currently, our team workflow involves:
+- Using Postman to hit lower environment endpoints
+- Copying response data manually
+- Pasting responses into local mock files
+- Adding conditional logic in components to serve mocked data in local environments
+
+This leads to:
+- ❌ Scattered conditional logic throughout components
+- ❌ Mock data that gets out of sync with real APIs
+- ❌ Difficult testing scenarios
+- ❌ Environment-specific code in business logic
+- ❌ Hard to share mocks between team members
+
+## ✅ MSW Solution
+
+MSW intercepts network requests at the browser level and provides:
+- ✅ No conditional logic in components
+- ✅ Same code works in all environments
+- ✅ Easy to test different scenarios
+- ✅ Centralized mock management
+- ✅ Network-level mocking (works with any HTTP client)
+- ✅ Easy to share and version control mocks
+
+## 🚀 Quick Start
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+src/
+├── mocks/
+│   ├── handlers.ts      # MSW request handlers (GraphQL mocks)
+│   ├── browser.ts       # Browser worker setup
+│   └── server.ts        # Node.js server setup (for testing)
+├── lib/
+│   ├── apollo-client.ts # Apollo GraphQL client
+│   └── graphql/
+│       └── queries.ts   # GraphQL queries and mutations
+├── components/
+│   ├── MSWProvider.tsx  # MSW initialization component
+│   ├── ApolloProvider.tsx
+│   ├── OldWayExample.tsx    # Shows the old conditional approach
+│   ├── MSWExample.tsx       # Shows the MSW approach
+│   ├── ProjectsExample.tsx  # Additional GraphQL example
+│   └── AEMContentExample.tsx # AEM content fragment simulation
+└── app/
+    ├── layout.tsx       # Root layout with providers
+    └── page.tsx         # Main demo page
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Key Features Demonstrated
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. GraphQL Mocking
+- User management (queries and mutations)
+- Project data fetching
+- Error handling scenarios
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. AEM Content Simulation
+- Content fragment mocking
+- Dynamic content structure
+- Simulates your `model.json` workflow
 
-## Learn More
+### 3. Side-by-Side Comparison
+- Old way: Conditional logic scattered in components
+- MSW way: Clean components with centralized mocking
 
-To learn more about Next.js, take a look at the following resources:
+## 🧪 Testing Integration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+MSW works seamlessly with your existing testing setup:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```javascript
+// jest.setup.js
+import { server } from './src/mocks/server'
 
-## Deploy on Vercel
+beforeAll(() => server.listen())
+afterEach(() => server.resetHandlers())
+afterAll(() => server.close())
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔄 Different Scenarios
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+You can easily test different scenarios by modifying handlers:
+
+```typescript
+// Test error scenarios
+graphql.query('GetUsers', () => {
+  return HttpResponse.json({
+    errors: [{ message: 'Users service unavailable' }]
+  })
+})
+
+// Test loading states
+graphql.query('GetUsers', () => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve(HttpResponse.json({ data: { users: [] } }))
+    }, 3000)
+  })
+})
+```
+
+## 📈 Benefits for Your Team
+
+1. **Faster Development**: No more Postman → copy → paste workflow
+2. **Better Testing**: Consistent mocks across all environments
+3. **Easy Maintenance**: Update mocks in one place
+4. **Realistic Testing**: Network-level mocking behaves like production
+5. **Team Collaboration**: Share mocks via version control
+6. **Works Everywhere**: Browser, Node.js, React Native, Storybook
+
+## 🎨 AEM Integration
+
+The demo shows how MSW can replace your `model.json` workflow:
+- Mock AEM content fragments
+- Test different content scenarios
+- No need to copy/paste from AEM environments
+
+## 🚀 Next Steps
+
+1. **Gradual Migration**: Start with one component/API
+2. **Team Training**: Share this demo with your engineers
+3. **Mock Library**: Build a shared library of common mocks
+4. **CI/CD Integration**: Use MSW in your testing pipeline
+5. **Storybook Integration**: Use same mocks in component stories
+
+## 📚 Resources
+
+- [MSW Documentation](https://mswjs.io/)
+- [GraphQL Mocking Guide](https://mswjs.io/docs/network-behavior/graphql)
+- [Testing with MSW](https://mswjs.io/docs/integrations/jest)
+
+## 🤝 Team Adoption
+
+This POC demonstrates that MSW can:
+- Eliminate conditional mocking logic
+- Improve developer experience
+- Reduce time spent on manual mock management
+- Provide consistent testing environments
+- Scale with your team's needs
+
+Ready to modernize your mocking strategy? Let's discuss implementation! 🚀
